@@ -1,0 +1,58 @@
+package university;                                                                                                                                                                    
+  2 public interface Person{
+  3         String getDetails();
+  4          void printDetals();
+  5 }
+package university;
+  2 abstract class Employee implements Person{                                                                                                                                             
+  3     protected String name,designation;
+  4     protected int age;
+  5     protected double salary;
+  6  public Employee(String name,String designation,int age,double salary){
+  7      this.name=name;
+  8      this.designation=designation;
+  9      this.age=age;
+ 10      this.salary=salary;
+ 11 }
+ 12 }
+ 13  
+package university;
+  2 public class AdminStaff extends Employee{                                                                                                                                              
+  3    String role;
+  4    int workingHours;
+  5 public AdminStaff(String name,String designation,int age,double salary,String role,int workingHours){
+  6      super(name,designation,age,salary);
+  7      this.role=role;
+  8      this.workingHours=workingHours;
+  9 }
+ 10 @Override
+ 11 public String getDetails(){
+ 12   return "Admin Staff name:"+name+"Designation:"+designation+"Age:"+age+"Salary:"+salary+"role:"+role+"Working Hours:"+workingHours;
+ 13  
+ 14 }
+ 15 }
+package university;
+  2 public class Professor extends Employee{
+  3     String department, researchArea;
+  4    public Professor(String name,String designation,int age,double salary,String department,String researchArea){
+  5       super(name,designation,age,salary);
+  6        this.department=department;
+  7         this.researchArea=researchArea;
+  8  }   
+  9 @Override
+ 10 public String getDetails(){
+ 11     return "Professor  name:"+name+"Designation :"+designation+"Age:"+age+"Salary"+salary+"Department:"+department+"Research Area:"+researchArea;                                      
+ 12 }    
+ 13 }                            
+import university.*;
+  2 public class UniversityManagementApp{
+  3     public static void main(String[] args){
+  4       Professor prof=new Professor("Alice",9000,45,"Cs","AI");
+  5       AdminStaff admin=new AdminStaff("Bob",45000,30,"HR",40);
+  6       System.out.println("University  Employees");
+  7       prof.printDetails();
+  8       admin.printDeatils();
+  9 }
+ 10 }                                                                                                                                                                                      
+~                                                                                                                                               
+~                     

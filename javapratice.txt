@@ -1,0 +1,981 @@
+part a 
+1.Flight management app
+class Flight{
+ String flightNumber,airline;
+double basePrice;
+public Flight(){
+    this.flightNumber="Unknown";
+    this.airline="Unknown";
+   this.basePrice=0.0;
+}
+ 
+public Flight(String flightNumber,String airline, double basePrice){
+    this.flightNumber=flightNumber;
+     this.airline=airline;
+    this.basePrice=basePrice;
+}
+void displayDetails(){
+    System.out.println("Flight Name:"+flightNumber);
+    System.out.println("airline:"+airline);
+    System.out.println("basePrice:"+basePrice);
+  }
+}
+class DomesticFlight extends Flight{
+     double domesticTaxRate;
+  public DomesticFlight(String flightName,String airline, double basePrice,double domesticTaxRate){
+    super(flightName,airline,basePrice);
+     this.domesticTaxRate=domesticTaxRate;
+}
+public double calculatePrice(){
+   return basePrice+(basePrice*domesticTaxRate/100);
+}
+@Override
+ public void displayDetails(){
+    super.displayDetails();
+    System.out.println("Domestic Tax Rate:"+domesticTaxRate);
+    System.out.println("The total price:"+calculatePrice());
+ }
+}
+class InternationalFlight extends Flight{
+     double internationalTaxRate,customFee;
+     public InternationalFlight(String flightName,String airline, double basePrice,double internationalTaxRate,double customFee){
+   super(flightName,airline,basePrice);
+   this.internationalTaxRate=internationalTaxRate;
+    this.customFee=customFee;
+}
+public double calculatePrice(){
+    return basePrice+(basePrice*internationalTaxRate/100)+customFee;
+}
+@Override
+ public void displayDetails(){
+    super.displayDetails();
+    System.out.println("International Tax rate:"+internationalTaxRate);
+    System.out.println("Custsom Fee"+customFee);
+    System.out.println("The total price:"+calculatePrice());
+ }
+}
+class Flight1{
+   public static void main(String[] main){
+    Flight df=new DomesticFlight("F123","air india",1000,10);
+   Flight inf=new InternationalFlight("Q123","Qatar Airways",2000,20,100);
+   System.out.println("The domestic Flight details:");
+    df.displayDetails();
+  System.out.println("Interational Flight Details");
+   inf.displayDetails();
+}
+}
+
+2.Car rental service 
+import java.util.ArrayList;
+interface RentalService{
+       boolean checkAvailability();
+        void rent();
+        void returncar();
+        double calculateRentalCost(int days,double distance);
+
+}
+class Car implements RentalService{
+    private  String make,model;
+    private   int year;
+    private double dailyRate;
+    private boolean isAvailable;
+    public Car(String make,String model,int year,double dailyRate){
+        this.make=make;
+        this.model=model;
+        this.year=year;
+        this.dailyRate=dailyRate;
+        this.isAvailable=true;
+    }
+    @Override
+    public boolean checkAvailability(){
+        return isAvailable;
+    }
+    @Override
+    public void rent(){
+        if(isAvailable){
+            isAvailable=false;
+        }
+    }
+    @Override
+    public void returncar(){
+        isAvailable=true;
+    }
+    @Override
+    public double calculateRentalCost(int days,double distance) {
+     return (days*dailyRate)+(0.2*distance);
+    }
+    public  void displayDetails(){
+        System.out.println(year+" "+make+" "+model+" "+"Daily Rate:$"+dailyRate+"Available"+isAvailable);
+
+    }
+    public Car compare(Car other){
+        return this.dailyRate<other.dailyRate?this:other;
+    }
+    public String getMake(){
+         return make;
+    }
+    public String getModel(){
+        return model;
+    }
+
+}
+class CarRentalService{
+     private ArrayList<Car> cars;
+     public CarRentalService(){
+        this.cars=new ArrayList<>();
+     }
+     public void addCar(Car car){
+        cars.add(car);
+     }
+     public Car findCar(String make,String model){
+        for(Car car: cars){
+            if(car.getMake().equalsIgnoreCase(make) && car.getModel().equalsIgnoreCase(model)){
+                return car;
+            }
+        }
+        return null;
+     }
+     public void displayAvailableCars(){
+        for(Car car:cars){
+            if(car.checkAvailability()){
+                car.displayDetails();
+            }
+        }
+     }
+}
+public class Main{
+     public static void main(String[] args){
+        CarRentalService rentalService=new CarRentalService();
+        Car car1=new Car("Toyota","Camry",2022,50);
+        Car car2=new Car("Honda","Civic",2020,45);
+        Car car3=new Car("Ford","Focus",2023,55);
+
+        rentalService.addCar(car1);
+        rentalService.addCar(car2);
+        rentalService.addCar(car3);
+        car1.rent();
+
+        System.out.println("\n Availble cars after renting Toyota cam:");
+        rentalService.displayAvailableCars();
+
+        car1.returncar();
+         System.out.println("\nAvailable cars after returning Toyota Camry:");
+          rentalService.displayAvailableCars();
+        Car cheaperCar=car1.compare(car2);
+        System.out.println("\nCheaper car between Toyota and Honda");
+        cheaperCar.displayDetails();
+
+        double cost=car2.calculateRentalCost(5,100);
+         System.out.println("\nRental cost for Honda civic for 5 days and 100 miles:$"+cost);
+         
+     }
+}
+part a  
+3.weather stations
+class WeatherStation{
+    String location;
+    String stationId;
+    public WeatherStation(String location,String stationId){
+        this.location=location;
+        this.stationId=stationId;
+    }
+    void displayData(){
+        System.out.println("location"+location+"Station Id"+stationId);
+    }
+    public void stringOperations(){
+        String stationInfo="Station"+stationId+"at"+location;
+        System.out.println("concatination:"+stationInfo);
+        System.out.println("Substring(first 10 chars):"+stationInfo.substring(0,Math.min(10,stationInfo.length())));
+        System.out.println("Comparision (equals 'TestStation'):"+stationId.equals("TestStation"));
+    }
+}
+class TemperatureStation extends WeatherStation{
+    double temperature;
+    
+    public TemperatureStation(String location,String stationId,double temperature){
+        super(location,stationId);
+        this.temperature=temperature;
+    }
+    @Override
+    void displayData(){
+        super.displayData();
+        System.out.println("Temperature:"+temperature+"C");
+        
+    }
+    public void StringBufferOperations(){
+        StringBuffer sb=new StringBuffer(stationId);
+        sb.append("Temp");
+        System.out.println("StringBuffer Append:"+sb);
+        sb.replace(0,3,"TMP");
+        System.out.println("StringBuffer Replaced:"+sb);
+        sb.reverse();
+        System.out.println("StringBuffer Reverse:"+sb);
+    }
+}
+class RainfallStation extends WeatherStation{
+    double rainfall;
+    public RainfallStation(String location,String stationId,double rainfall){
+        super(location,stationId);
+        this.rainfall=rainfall;
+    }
+    void displayData(){
+        super.displayData();
+        System.out.println("Rainfall"+rainfall+"mm");
+    }
+    public void StringBufferOperations(){
+        StringBuffer sb=new StringBuffer(stationId);
+        sb.insert(3,"_Rain");
+        System.out.println("StringBuffer Insert:"+sb);
+        sb.delete(3,8);
+        System.out.println("StringBuffer Delete :"+sb);
+    }
+}
+class Main{
+    public static void main(String[] args){
+    WeatherStation[] stations=new WeatherStation[2];
+    stations[0]=new TemperatureStation("New york","NY123",25.5);
+    stations[1]=new RainfallStation("LA","LA123",120.4);
+    
+    for(WeatherStation station:stations){
+         station.displayData();
+         station.stringOperations();
+     if(station instanceof TemperatureStation){
+         ((TemperatureStation)station).StringBufferOperations();
+     }else if(station instanceof RainfallStation){
+         ((RainfallStation)station).StringBufferOperations();
+     }
+     System.out.println("_____________________________");
+     }
+     }
+}
+
+4.menu item
+ // Base class representing a menu item
+ class MenuItem {
+ final String name; // Final attribute
+ double price;
+ // Constructor
+ public MenuItem(String name, double price) {
+ this.name = name;
+ this.price = price;
+ }
+ // Final method to display menu item details
+ public final void displayDetails() {
+ System.out.println("Item: " + name + ", Price: $" + price);
+ }
+ }
+ // Derived class representing a food item
+ class FoodItem extends MenuItem {
+ boolean isVegetarian;
+ // Constructor
+ public FoodItem(String name, double price, boolean isVegetarian) {
+ super(name, price); // Calling superclass constructor
+ this.isVegetarian = isVegetarian;
+ }
+ // Method to display food item details
+ public void displayFoodDetails() {
+ super.displayDetails(); // Calling final method from superclass
+ System.out.println("Vegetarian: " + (isVegetarian ? "Yes" : "No"));
+ }
+ }
+ // Derived class representing a drink item
+ class DrinkItem extends MenuItem {
+ boolean isAlcoholic;
+ // Constructor
+ public DrinkItem(String name, double price, boolean isAlcoholic) {
+ super(name, price); // Calling superclass constructor
+ this.isAlcoholic = isAlcoholic;
+ }
+ // Method to display drink item details
+ public void displayDrinkDetails() {
+ super.displayDetails(); // Calling final method from superclass
+ System.out.println("Alcoholic: " + (isAlcoholic ? "Yes" : "No"));
+ }
+ }
+ // Main class to test the restaurant ordering system
+ public class Main {
+ public static void main(String[] args) {
+ // Creating an array of MenuItem references
+ MenuItem[] menu = new MenuItem[4];
+ // Storing objects of FoodItem and DrinkItem in the array
+ menu[0] = new FoodItem("Pasta", 12.99, true);
+ menu[1] = new FoodItem("Chicken Burger", 10.99, false);
+ menu[2] = new DrinkItem("Coke", 2.99, false);
+ menu[3] = new DrinkItem("Wine", 15.99, true);
+ // Using dynamic method dispatch to call displayDetails()
+ for (MenuItem item : menu) {
+ item.displayDetails();
+ // Checking instance type to call specific methods
+ if (item instanceof FoodItem) {
+ ((FoodItem) item).displayFoodDetails();
+ } else if (item instanceof DrinkItem) {
+ ((DrinkItem) item).displayDrinkDetails();
+ }
+ System.out.println(); // Line break for clarity
+ }
+ }
+ }
+5.Vehicle Maangement System
+class Vehicle{
+   String make,model;
+    int year;
+  
+
+ public Vehicle(String make,String model,int year){
+     this.make=make;
+     this.model=model;
+     this.year=year;
+ }
+ public void displayDetails(){
+     System.out.println(" make: "+make+" model: "+model+" year: "+year);
+}
+public void displayDetails(boolean detailed){
+    displayDetails();
+    if(detailed){
+       System.out.println("Additional features are not present currently present now");
+   }
+ }
+public static void showType(){
+    System.out.println("Vechicle");
+}
+}
+class Car extends Vehicle{
+     private int numberOfDoors;
+  public Car(String make,String model,int year,int numberOfDoors){
+     super(make,model,year);
+      this.numberOfDoors=numberOfDoors;
+    }
+@Override
+ public void displayDetails(){
+   super.displayDetails();
+  System.out.println("Numer of doors present:"+numberOfDoors);
+ }
+public void displayDetailed(String format){
+ System.out.println(format+"Car -make:"+make+"model:"+"year:"+year+"numeber of doors"+numberOfDoors);
+     }
+public static void showType(){
+      System.out.println("Car");
+}
+}
+class Truck extends Vehicle{
+   private double loadCapacity;
+ public Truck(String make,String model,int year,double loadCapacity){
+   super(make,model,year);
+    this.loadCapacity=loadCapacity;
+}
+public void displayDetails(){
+    super.displayDetails();
+    System.out.println("The capacity:"+loadCapacity);
+    }
+public  void displayDetails(String format){
+   System.out.println(format+"Truck -make:"+make+"model:"+model+"loadCapacity:"+loadCapacity+"tons");
+}
+public static void showType(){
+ System.out.println("Truck");
+}
+}
+public class Vehicle5{
+   public static void main(String[] args){
+    Vehicle[] vehicles= new Vehicle[3];
+    vehicles[0] =new Car("Toyato","camry",2020,4);
+    vehicles[1] =new Truck("honada","T-123",2021,35);
+    vehicles[2] =new Car("KIE","EV",2023,4);
+   for(Vehicle vehicle:vehicles){
+       vehicle.displayDetails();
+       System.out.println();
+    }
+    Vehicle.showType();
+    Car.showType();
+    Truck.showType();
+}
+}
+
+6.Package shopping 
+
+directory shopping
+ package shopping;
+  import java.util.ArrayList;
+   public interface Product{
+     double getPrice();
+       String getDetails();
+        void printDetails();
+   }
+    
+   package shopping; 
+          public abstract class Item implements Product{ 
+            String productId ,productName; 
+            double price; 
+         public Item (String productId,String productName,double price){ 
+               this.productId=productId; 
+               this.productName=productName; 
+                this.price=price; 
+         } 
+       public double getPrice(){ 
+            return price; 
+    } 
+   
+     public void printDetails(){ 
+          System.out.println(getDetails()); 
+    } 
+    } 
+
+      package shopping;
+   import java.util.*;
+   public class Electronics extends Item{w
+        private String brand;
+     private int warranty;
+     public Electronics(String productId,String productName,double price,String brand,int Warranty){
+         super(productId,productName,price);
+         this.brand=brand;
+        this.warranty=warranty;
+      }
+  @Override
+    public String getDetails(){
+        return "Electronics-"+productName+"Brand:"+brand+",Warranty:"+warranty+"years,Price:$"+price+")";
+  }
+  }
+      package shopping;
+   import java.util.*;
+   public class Clothing extends Item{
+       private String size,material;
+    
+     public Clothing(String productId,String productName,double price,String size,String material){
+       super(productId,productName,price);
+       this.size=size;
+        this.material=material;
+      }
+      @Override
+      public String getDetails(){
+          return "Clothing-"+productName+"(Size:"+size+"Material:"+material+",Price:$"+price;
+  }
+  }
+  package shopping;
+   import java.util.*;
+   public class ProductNotAvailableException extends Exception{
+          public ProductNotAvailableException(String message){
+           super(message);
+   }
+   }
+  package shopping;
+   import java.util.*;
+   public class InvalidProductException extends Exception{
+       public InvalidProductException(String message){
+         super(message);
+   }
+   }
+    package shopping;
+   import java.util.*;
+    public class Cart{
+        private ArrayList<Product>cartItems;
+        public Cart(){
+          cartItems=new ArrayList<>();
+       }
+   public void addProduct(Product product)throws ProductNotAvailableException,InvalidProductException{
+      if(product==null){
+       throw new InvalidProductException("Invalid product!cant add to cart.");
+       }
+      cartItems.add(product);
+     }
+      public double calculateTotal(){
+        return cartItems.stream().mapToDouble(Product::getPrice).sum();
+     }
+    public void displayCart(){
+      if(cartItems.isEmpty()){
+           System.out.println("Cart is empty");
+            return;
+        }
+        for(Product product:cartItems){
+            product.printDetails();
+          }
+        System.out.println("Total Price:$"+calculateTotal());
+       }
+  } 
+import shopping.*;
+   class OnlineShoppingApp{
+       public static void main(String [] args){
+        try{
+       Cart cart=new Cart();
+       Product laptop=new Electronics("E1100","laptop",42000,"dell",2);
+       Product tshirt=new Clothing("C2001","tshirt",1200,"M","cooton");
+        cart.addProduct(laptop);
+        cart.addProduct(tshirt);
+       System.out.println("Shopping Cart ");
+       cart.displayCart();
+      }catch(ProductNotAvailableException|InvalidProductException e){
+         System.out.println("Error"+e.getMessage());
+      }
+     }
+  }
+7.University problem
+ package university;
+public Interface{
+    String getDetails();
+    void printDetails();
+}
+package university;
+public class Employee{
+    String name,designation;
+    int age;
+    double salary;
+ public Empolyee(String name,String designation,double salary,int age ){
+     this.name=name;
+   this.designation=designation;
+   this.salary=salary;
+   this.age=age;
+ }
+public printDetails(){
+   System.out.println(getDetails());
+}
+}
+package university;
+public class  Professor extends Empolyee{
+   String department,researchArea;
+   public Professor(String name,,int age,double salary,String department,String researchArea){
+    super(name,designation,salary,age){
+   this.department=department;
+   this.researchArea=researchArea;
+}
+public String getDetails(){
+     return "Professor :name"+name+"salary:"+salary+"age:"+age+"Department:"+department+"Research Area:"+researchArea;
+}
+}
+package university;
+public class AdminStaff extends Empolyee{
+   String role;
+   int workingHours;
+public AdminStaff(String name,int age,double salary,String role,int workingHours){
+     super(String name,double salary,int age);
+      this.role=role;
+      this.workingHours=workingHours;
+}
+public String getDetails(){
+  return "Admin Staff: name:"+name+"salary"+salary+"age:"+age+"Role:"+role+"working hour:"+workingHours;
+}
+}
+
+import university.*;
+public class UniversityManagementApp{
+   public static void main(String[] args){
+ Professor prof=new Professor("DR.John",45,90000,"Computer Science ,"AI");
+AdminStaff admin=new AdminStaff("Alice",38,60000,"HR",40);
+ System.out.println("University Employees:");
+ prof.printDetails();
+ admin.printDetails();
+ }
+ }
+
+8.Banking
+package banking;
+    public interface Account{
+        void deposit(double amount);
+         void withdraw(double amount) throws InsufficientFundsException,OverdraftLimitExceededException;
+              double  checkBalance();
+     }   
+  package banking;
+   public class  InsufficientFundsException extends Exception{
+         public InsufficientFundsException(String message){
+           super(message);
+      }  
+   }  
+ package banking;
+   public class OverdraftLimitExceededException extends Exception{
+         public OverdraftLimitExceededException(String message){
+       super(message);
+   }      
+   }     
+ package banking;                                                                                                                                                                 
+   public class SavingsAccount extends BankAccount{
+       private double interestRate;
+       public SavingsAccount(String accountNumber,String accountHolder,double balance,double interestRate){
+      super(accountNumber,accountHolder,balance);
+      this.interestRate=interestRate;
+    }    
+         
+   public double calculateInterest(double timePeriod){
+       return balance*interestRate*timePeriod;
+  }     
+  }     
+ package banking;
+   public class CurrentAccount extends BankAccount{
+       private double overdraftLimit;
+       public CurrentAccount(String accountNumber,String accountHolder,double balance,double overdraftLimit){
+          super(accountNumber,accountHolder,balance);
+          this.overdraftLimit=overdraftLimit;
+     }
+   @Override
+   public void withdraw(double amount)throws InsufficientFundsException{
+   if(amount>balance+overdraftLimit){
+     throw new InsufficientFundsException("OverDraft limit exceeed");
+  }else if(amount>balance){
+      System.out.println("Using overdraft limit");
+      balance-=amount;
+  }else{
+     
+    balance-=amount;
+  }  
+  }  
+  }  
+    import banking.*;
+   public class BankingApp{
+      public static void main(String[] args){
+      try{
+        SavingsAccount savings=new SavingsAccount("S100","Alice",5000,0.03);
+        CurrentAccount current=new CurrentAccount("C2001","bob",2000,1000);
+   savings.deposit(1000);
+   current.deposit(500);
+   System.out.println("Saving balance"+savings.checkBalance());
+  System.out.println("Current balance"+current.checkBalance());
+  savings.withdraw(1000);
+  current.withdraw(500);
+  System.out.println("Saving balance after withdrawal"+savings.checkBalance());
+  System.out.println("Current balance after withdrawal"+current.checkBalance());
+  double interest= savings.calculateInterest(2);
+  System.out.println("Saving account Interest "+interest);
+  }catch(InsufficientFundsException e){
+      System.out.println("Transactions completed");
+  }
+  }
+  }
+
+1.part b 1.Librarymangement system
+class Book{
+   private final String title;
+   private boolean available=true;
+   
+   public Book(String title){
+      this.title=title;
+   }
+   public synchronized boolean borrow(String user){
+      if(!available)
+      return false;
+      available=false;
+      System.out.println(user +" borrowed"+title);
+      return true;
+   }
+   public synchronized void returnBook(String user){
+      available=true;
+      System.out.println(user +" returned"+title);
+   }
+   public String toString(){
+     return title;
+   }
+}
+class User implements Runnable{
+    private final String name;
+    private Book book;
+    public User(String name,Book book){
+       this.name=name;
+       this.book=book;
+    }
+    public void run(){
+      if(book.borrow(name)){
+      try{
+        Thread.sleep((int)(Math.random() *3000)+1000);
+      }catch(InterruptedException ignored){}
+      book.returnBook(name);
+      }else{
+        System.out.println(name +" could not borrow"+book);
+      }
+    }
+}
+public class Main{
+  public static void main(String [] args)throws InterruptedException{
+    Book book=new Book("Effective java");
+    Thread[] users={
+      new Thread(new User("alice",book)),
+      new Thread(new User("bob",book)),
+      new Thread(new User("charlie",book))
+    };
+    for(Thread user:users)user.start();
+    for(Thread user:users)user.join();
+    System.out.println("All borrow and return is completed");
+  }
+}
+
+
+part b 2.Simple GUI
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.*;
+import java.util.Random;
+public class SimpleGUI2 extends JFrame{
+    private JLabel label;
+    private JButton button;
+    Random random= new Random();
+    
+    public SimpleGUI2(){
+    setTitle("SimpleGUI");
+    setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+    setSize(300,200);
+    setLayout(new FlowLayout());
+    
+    label=new JLabel("Click the button ");
+    button=new JButton("Click me ");
+    button.addActionListener(new ActionListener(){
+      public void actionPerformed(ActionEvent e){
+         label.setText("Button clicked");
+         getContentPane().setBackground(new Color(random.nextInt(256),random.nextInt(256),random.nextInt(256)));
+  }
+  });
+  add(label);
+  add(button);
+  setVisible(true);
+  }
+  public static void main(String[] args){
+  new SimpleGUI2();
+  }
+ }
+    
+
+part b 3.TASK SCHEDULER
+
+abstract class Task extends Thread{
+   public Task(String name,int priority){
+     super(name);
+      setPriority(priority);
+}
+public abstract void execute();
+    @Override
+     public void run(){
+    execute();
+}
+}
+class HighPriorityTask extends Task{
+      public HighPriorityTask(String name){
+    super(name,MAX_PRIORITY);
+}
+public void execute(){
+System.out.println(getName()+"(high priority) started");
+ for(int i=1;i<5;i++){
+ System.out.println(getName()+"executing step"+i);
+ try{
+   Thread.sleep(500);
+}catch(InterruptedException e){}
+}
+System.out.println(getName()+"(High Priority )completed");
+}
+}
+class LowPriorityTask extends Task{
+      public LowPriorityTask(String name){
+    super(name,MIN_PRIORITY);
+}
+public void execute(){
+System.out.println(getName()+"(low priority) started");
+ for(int i=1;i<5;i++){
+ System.out.println(getName()+"executing step"+i);
+ try{
+   Thread.sleep(500);
+}catch(InterruptedException e){}
+}
+System.out.println(getName()+"(low  Priority )completed");
+}
+}
+
+class Taskscheduler{
+   public static void main(String[] args){
+  Task[] tasks={
+   new HighPriorityTask("High Priority Task -1"),
+   new HighPriorityTask("High Priority Task -2"),
+   new LowPriorityTask("Low Priority Task-1"),
+   new LowPriorityTask("Low Priority Task-2")
+};
+for(Task task:tasks)task.start();
+for(Task task:tasks)
+{  
+    try {  
+        task.join();  
+    } catch (InterruptedException e) {  
+        e.printStackTrace();  
+    }  
+}
+System.out.println("All the tasks are completed");
+}
+}
+4.Block lambda 
+interface StringProcessor{
+    String process(String input);
+}
+public class BlockLambdaExample{
+         public static void main(String[] args){
+     StringProcessor processor=(input)->{
+   String reversed=new StringBuilder(input).reverse().toString();
+    return reversed.toUpperCase();
+};
+ String[] strings={"java","hello","joji","labdafjdf"};
+for(String str:strings){
+   System.out.println("Original:"+str +"Processed"+processor.process(str));
+}
+}
+}
+
+5.ATM synchronization 
+class ATM{
+    private double balance;
+   public ATM(double initialbalance){
+     this.balance=initialbalance;
+ }
+ public synchronized void withdraw(double amount,String customerName){
+    if(amount>balance){
+     System.out.println(customerName +"tired wtidrawing the amount $"+amount +"but insufficient amount"+"current balance is "+balance);
+    }else{
+     System.out.println(customerName+"withdrew $:"+amount+"new balance:"+balance);
+}
+}
+public synchronized void deposit(double amount,String customerName){
+   balance+=amount;
+   System.out.println(customerName+"deposited $"+amount+"new balance:"+ balance);
+ }
+public synchronized double getbalance(){
+   return balance;
+}
+}
+class Customer extends Thread{
+   private ATM atm;
+   private String name;
+   
+public Customer(ATM atm,String name){
+      this.atm=atm;
+      this.name=name;
+}
+public void run(){
+    atm.withdraw(500,name);
+    atm.deposit(200,name);
+    System.out.println(name+"check balance"+atm.getbalance());
+}
+}
+public class ATMSynchro{
+   public static void main(String[] args){
+   ATM atm=new ATM(1000);
+   Customer c1=new Customer(atm,"alice");
+   Customer c2=new Customer(atm,"bob");
+   c1.start();
+   c2.start();
+   try{
+     c1.join();
+     c2.join();
+   }catch(InterruptedException e){
+     System.out.println("Thread interrupted !");
+}
+System.out.println("all the transactions are completed !");
+}
+}
+
+
+6.Simple Drawing 
+import java.awt.*;
+import java.awt.event.*;
+import javax.swing.*;
+public class SimpleDrawing extends JPanel{
+     private int startX,startY;
+   public SimpleDrawing(){
+     addMouseListener(new MouseAdapter(){
+        public void mousePressed(MouseEvent e){
+        startX=e.getX();
+        startY=e.getY();
+      }
+   });
+  addMouseMotionListener(new MouseMotionAdapter(){
+      public void mouseDragged(MouseEvent e){
+     Graphics g=getGraphics();
+      g.drawLine(startX,startY,e.getX(),e.getY());
+      startX=e.getX();
+      startY=e.getY();
+    }
+});
+}
+public static void main(String[] args){
+    JFrame frame=new JFrame("Drawing a line");
+     frame.setSize(400,500);
+     frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+     frame.add(new SimpleDrawing());
+     frame.setVisible(true);
+}
+}
+7.Filter Names
+import java.util.Arrays;
+import java.util.List;
+import java.util.stream.Collectors;
+public class FilterNames{
+    public static void main(String[] args){
+   List<String> names=Arrays.asList("Alice","Bob","Anna","Joji","Aadya","Ansh","Aadi");
+List<String> filteredNames=names.stream().filter(name->name.startsWith("A")).collect(Collectors.toList());
+System.out.println("names that start with letter 'A':"+filteredNames);
+}
+}
+8.Swing calculator
+  
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.ActionListener;
+import java.awt.event.ActionEvent;
+public class CalculatorApp extends JFrame implements ActionListener{
+    private JTextField textField;
+    private double num1,num2,result;
+    private char operator;
+    public CalculatorApp(){
+    setTitle("Swing cal");
+    setSize(400,500);
+    setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+    setLayout(new BorderLayout());
+    setLocationRelativeTo(null);
+
+
+    textField=new JTextField();
+    textField.setFont(new Font("Arial",Font.BOLD,24));
+    textField.setEditable(false);
+    textField.setHorizontalAlignment(JTextField.RIGHT);
+     add(textField,BorderLayout.NORTH);
+
+    JPanel panel=new JPanel(new GridLayout(4,4,5,5));
+    String[] buttons={
+       "7","8","9","/",
+       "4","5","6","*",
+       "1","2","3","-",
+       "C","0","=","+"
+     };
+    for(String text:buttons){
+        JButton button=new JButton(text);
+        button.setFont(new Font("Arial",Font.BOLD,20));
+        button.addActionListener(this);
+        panel.add(button);
+     }
+ add(panel,BorderLayout.CENTER);
+   setVisible(true);
+}
+    @Override
+   public void actionPerformed (ActionEvent e){
+    String command=e.getActionCommand();
+  if(command.matches("[0-9]")){
+      textField.setText(textField.getText()+command);
+   }else if(command.matches("[+\\-*/]")){
+       num1=Double.parseDouble(textField.getText());
+        operator=command.charAt(0);
+     textField.setText("");
+   }else if(command.equals("=")){
+         try{
+            num2=Double.parseDouble(textField.getText());
+           switch(operator){
+           case '+':result =num1+num2;break;
+           case '-':result= num1-num2;break;
+           case '*':result=num1*num2;break;
+           case '/':if(num2 == 0)throw new ArithmeticException("Cant divide by 0");
+                     result=num1/num2;
+                    break;
+            }
+           textField.setText(String.valueOf(result));
+          }catch(Exception ex){
+            textField.setText("Error");
+            ex.printStackTrace();
+           }
+    }else if(command.equals("C")){
+          textField.setText("");
+         num1=num2=result=0;
+    }
+}
+public static void main(String[] args){
+     SwingUtilities.invokeLater(CalculatorApp::new);
+}
+}
+     
+
+ 

@@ -1,0 +1,283 @@
+1.for i in range(1,51):
+    if(i%5==0):
+        continue
+    else:
+        print(i)
+
+
+ans)# Recursive function to find nth Fibonacci number
+def fib_recursive(n):
+    if n <= 1:
+        return n
+    else:
+        return fib_recursive(n - 1) + fib_recursive(n - 2)
+
+# Iterative function to print first N Fibonacci numbers
+def fib_iterative(n):
+    a, b = 0, 1
+    for i in range(n):
+        print(a, end=" ")
+        a, b = b, a + b
+    print()
+
+# Main part
+n = int(input("Enter the number of Fibonacci numbers to generate: "))
+
+print("\nFibonacci sequence using iteration:")
+fib_iterative(n)
+
+print("\nFibonacci sequence using recursion:")
+for i in range(n):
+    print(fib_recursive(i), end=" ")
+print()
+
+
+
+ 2.
+def simple_decorator(func):
+    def wrapper():
+        print("Before calling function")
+        func()
+        print("After calling function")
+    return wrapper
+
+@simple_decorator
+def say_hi():
+    print("Hi there!")
+
+say_hi()
+
+ans)
+def uppercase_function(func):
+  def wrapper():
+    return func().upper()
+  return wrapper
+
+@uppercase_function
+def say_hello():
+  return "hello !"
+
+print(say_hello())
+
+
+3.
+class BankAccount:
+  def __init__(self,balance):
+    self.__balance = balance
+  def deposit(self,amount):
+    self.__balance += amount
+  def withdraw(self,amount):
+    self.__balance -= amount
+  def get_balance(self):
+    print("Current balance is ",self.__balance)
+
+myaccount = BankAccount(1000)
+myaccount.get_balance()
+myaccount.deposit(500)
+myaccount.get_balance()
+myaccount.withdraw(200)
+myaccount.get_balance()
+
+
+
+import re
+
+# Sample text containing phone numbers
+text = """
+Contact us at (123) 456-7890 or 987-654-3210.
+You can also reach us at (555)123-4567 for urgent queries.
+"""
+
+# Regex pattern to match phone numbers
+pattern = r'\(?\d{3}\)?[-.\s]?\d{3}[-.\s]?\d{4}'
+
+# Find all phone numbers in the text
+phone_numbers = re.findall(pattern, text)
+
+# Display the results
+print("Extracted phone numbers:")
+for number in phone_numbers:
+    print(number)
+
+
+4.import re
+
+# Sample text containing phone numbers
+text = """
+Contact us at (123) 456-7890 or 987-654-3210.
+You can also reach us at (555)123-4567 for urgent queries.
+"""
+
+# Regex pattern to match phone numbers
+pattern = r'\(?\d{3}\)?[-.\s]?\d{3}[-.\s]?\d{4}'
+
+# Find all phone numbers in the text
+phone_numbers = re.findall(pattern, text)
+
+# Display the results
+print("Extracted phone numbers:")
+for number in phone_numbers:
+    print(number)
+ans)
+
+try:
+  f = open("example.txt","r")
+  content = f.read()
+  print(content)
+except FileNotFoundError:
+  print("File not found.")
+finally:
+  print("Closing the file (if open)")
+  try:
+    f.close()
+  except:
+    pass
+
+5)
+import csv
+
+with open("/content/sample_data/ChocolateSales.csv","r") as file:
+  readertext = csv.reader(file)
+  for row in readertext:
+    print(row)
+
+
+ans)
+import csv
+
+data = [
+    {"Name":"Alice","Age":25},
+    {"Name":"Bob","Age":24}
+    ]
+
+with open("output.csv","w",newline="") as file:
+  writer = csv.DictWriter(file,fieldnames=["Name","Age"])
+  writer.writeheader()
+  writer.writerows(data)
+
+
+6.
+import numpy as np
+matrix = np.random.rand(3,3)
+print("3X3 Matrix with random values between 0 and 1 is : ")
+print(matrix)
+
+
+import numpy as np
+diagonal_values = [1,2,3,4]
+diagonal_matrix = np.diag(diagonal_values)
+print("Diagonal Matrix is : ")
+print(diagonal_matrix)
+
+
+7.
+
+numberlist = [1,2,3,4,5,-6,7,8,9]
+
+for i in numberlist:
+  if i<0:
+    print("Negative number",i,"found. Stopping execution.")
+    break
+  print("Processing number",i)
+
+ans)
+text = "Hello World"
+char_count = {}
+for char in text:
+  if char in char_count:
+    char_count[char] += 1
+  else:
+    char_count[char] = 1
+
+print("Character count is : ")
+for char,count in char_count.items():
+  print("'",char,"' : ",count)
+
+
+8.
+class laptop:
+  def __init__(self,model,price):
+    self.__model = model  #private
+    self.__price = price
+
+  def getmodel(self):    #public
+    return self.__model
+
+  def getprice(self):
+    return self.__price
+
+  def setmodel(self,model):
+    self.__model = model
+
+  def setprice(self,price):
+    if price>0:
+      self.__price = price
+
+l = laptop("Dell",50000)
+print("Model : ",l.getmodel())
+print("Price : ",l.getprice())
+l.setprice(69000)
+l.setmodel("HP Victus")
+print("Model : ",l.getmodel())
+print("Price : ",l.getprice())
+
+
+
+ans)
+
+from abc import ABC, abstractmethod
+
+class shape(ABC):
+  @abstractmethod
+  def calculate_area(self):
+    pass
+
+class circle(shape):
+  def __init__(self,radius):
+    self.radius = radius
+  def calculate_area(self):
+    return 3.14*self.radius*self.radius
+
+class square(shape):
+  def __init__(self,side):
+    self.side = side
+  def calculate_area(self):
+    return self.side*self.side
+
+C = circle(7)
+S = square(5)
+print("Area of circle is : ",C.calculate_area())
+print("Area of square is : ",S.calculate_area())
+
+
+9.
+with open("/content/sample_data/wp10728069.jpg","rb") as file:
+  data = file.read(100)
+  print("First 100 bytes: ",data)
+
+
+ans)
+
+with open("/content/sample_data/wp10728069.jpg","rb") as src, open("outputimage.jpg","wb") as dest:
+  content = src.read()
+  dest.write(content)     
+
+
+
+10.
+import numpy as np
+array = np.array([1,2,3,4,5,6,7,8,9,10])
+evenarray = array[array%2==0]
+print("Even numbers are : ")
+print(evenarray)
+
+
+ans)
+import numpy as np
+array = np.array([1,2,-3,4,5,-6,-7,-8,9])
+print("Before replacing 0")
+print(array)
+array[array<0] = 0
+print("After replacing 0")
+print(array)
+     

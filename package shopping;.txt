@@ -1,0 +1,99 @@
+package shopping;
+  2 import java.util.ArrayList;
+  3 public interface Project {                                                                                                                                                             
+  4        int getPrice();
+  5        String getDetails();
+  6        void printDetails();
+  7  
+  8 }
+  9  
+package shopping;
+  2 import java.util.*;
+  3 public abstract class Item implements Project{
+  4     String PID,Pname;
+  5     int price;
+  6     public Item(String PID,String Pname,int price){
+  7         this.PID=PID;
+  8         this.Pname=Pname;
+  9         this.price=price;
+ 10     }    
+ 11     public int getPrice(){
+ 12         return price;
+ 13     }    
+ 14     public void printDetails(){
+ 15         System.out.println(getDetails());                                                                                                                                              
+ 16     }    
+ 17 }      
+package shopping;
+  2 public class Electronic extends Item{
+  3     private int Warranty;
+  4     private String brand;
+  5     public Electronic(String PID,String Pname,int price,int Warranty,String brand){                                                                                                    
+  6         super(PID,Pname,price);
+  7         this.Warranty=Warranty;
+  8         this.brand=brand;
+  9     }
+ 10     public String getDetails(){
+ 11         return " Electronic- name "+Pname+" Warranty: "+Warranty+" brand: "+brand+"  Price:"+price;
+ 12     }
+ 13 }    
+ 14      
+~                         package shopping;                                                                                                                                                                     
+  2 public class Clothing extends Item{
+  3     private String size,material;
+  4     public Clothing(String PID,String Pname,int price,String size,String material){
+  5         super(PID,Pname,price);
+  6         this.size=size;
+  7         this.material=material;
+  8     }
+  9     public String getDetails(){
+ 10         return " Clothing - name "+Pname+" Size: "+size+" material: "+material+"  Price:"+price;
+ 11     }
+ 12 } 
+ 13   
+package shopping;
+  2 import java.util.ArrayList;
+  3 public class Cart{
+  4     private ArrayList<Project> cartItems;
+  5     public Cart(){
+  6         cartItems=new ArrayList<>();
+  7     }    
+  8     public void addProduct(Project product)throws InvalidP,ProductN{
+  9         if(product==null){
+ 10             throw new InvalidP("Invalid Product");
+ 11          
+ 12         }
+ 13         cartItems.add(product);
+ 14     }    
+ 15     public double calculatePrice(){
+ 16         return cartItems.stream().mapToDouble(Project:: getPrice).sum();
+ 17     }    
+ 18     public void displayDetails(){
+ 19         if(cartItems.isEmpty()){
+ 20             System.out.print("Cart is empty");
+ 21             return;
+ 22         }
+ 23         for(Project product:cartItems){                                                                                                                                                
+ 24             product.printDetails();
+ 25         }
+ 26         System.out.println("PRice"+calculatePrice());
+ 27     }    
+ 28 }        
+~                                                                                                                                                                                          
+~         package shopping;
+  2 public class ProductN extends Exception{
+  3     public ProductN(String message){
+  4         super(message);
+  5  
+  6     }
+  7 }
+package shopping;
+  2 public class InvalidP extends Exception{
+  3     public InvalidP(String message){
+  4         super(message);
+  5  
+  6     }
+  7 }
+  8                                                                                                                                                                                               
+~                                                                                                                                                                                    
+~                       

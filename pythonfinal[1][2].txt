@@ -1,0 +1,648 @@
+PART A 
+1.i. Write a Python program that prints numbers from 1 to 50, but skips 
+multiples of 5 using the continue statement. 
+ii. Write a Python program to generate the first N Fibonacci numbers 
+using both recursion and iteration. Compare their time complexity.
+
+ans)
+for i in range(1, 51):
+    if i % 5 == 0:
+        continue
+    print(i, end=' ')
+
+
+ans)# Iterative
+def fib_iter(n):
+    a, b = 0, 1
+    for _ in range(n):
+        print(a, end=' ')
+        a, b = b, a + b
+    print()
+
+# Recursive
+def fib_rec(n):
+    if n <= 1:
+        return n
+    return fib_rec(n-1) + fib_rec(n-2)
+
+# Example
+n = 10
+fib_iter(n)
+for i in range(n):
+    print(fib_rec(i), end=' ')
+print()
+2.i. Write a Python decorator that prints "Before calling function" and 
+"After calling function" around the execution of any function. 
+ii. Write a decorator that converts the output of a function to uppercase.
+
+ans)def my_decorator(func):
+    def wrapper():
+        print("Before calling function")
+        func()
+        print("After calling function")
+    return wrapper
+
+@my_decorator
+def say_hello():
+    print("Hello!")
+
+say_hello()
+
+ans)def uppercase_decorator(func):
+    def wrapper():
+        result = func()
+        return result.upper()
+    return wrapper
+
+@uppercase_decorator
+def greet():
+    return "hello world"
+
+print(greet())
+
+
+
+
+3.Write a Python program demonstrating encapsulation using a class 
+BankAccount with private attributes __balance and methods to 
+deposit and withdraw money. 
+ii. Write a Python program that demonstrates abstraction using an 
+interface (abstract class) for different payment methods like 
+CreditCard, PayPal, and Bitcoin.
+
+ans)class BankAccount:
+    def __init__(self):
+        self.__balance = 0
+
+    def deposit(self, amount):
+        self.__balance += amount
+
+    def withdraw(self, amount):
+        if amount <= self.__balance:
+            self.__balance -= amount
+        else:
+            print("Insufficient balance")
+
+    def get_balance(self):
+        return self.__balance
+
+acc = BankAccount()
+acc.deposit(100)
+acc.withdraw(50)
+print(acc.get_balance())
+
+ans)
+from abc import ABC, abstractmethod
+
+class PaymentMethod(ABC):
+    @abstractmethod
+    def pay(self, amount):
+        pass
+
+class CreditCard(PaymentMethod):
+    def pay(self, amount):
+        print(f"Paid {amount} using Credit Card")
+
+class PayPal(PaymentMethod):
+    def pay(self, amount):
+        print(f"Paid {amount} using PayPal")
+
+class Bitcoin(PaymentMethod):
+    def pay(self, amount):
+        print(f"Paid {amount} using Bitcoin")
+
+# Example usage
+p = CreditCard()
+p.pay(100)
+
+4.i. Write a Python program to search for and extract all phone numbers 
+from a given block of text. Assume phone numbers can be in formats 
+like (123) 456-7890 or 123-456-7890. 
+ii. Write a Python program that demonstrates the use of 
+try-except-finally blocks. For example, attempt to open a file, process 
+its content, and ensure that the file is closed regardless of whether an 
+exception occurs. 
+ 
+ans)import re
+text = "Call me at (123) 456-7890 or 987-654-3210."
+pattern = r'(\(\d{3}\) \d{3}-\d{4}|\d{3}-\d{3}-\d{4})'
+print(re.findall(pattern, text))
+
+
+ans)try:
+    f = open('example.txt', 'r')
+    content = f.read()
+    print(content)
+except FileNotFoundError:
+    print("File not found!")
+finally:
+    try:
+        f.close()
+        print("File closed.")
+    except:
+        pass
+
+5.i. Write a Python program that reads a CSV file named data.csv and 
+prints its content row by  Row. 
+ii. Write a Python program that writes a list of dictionaries to a CSV file  
+with headers
+ans)import pandas as pd
+
+df = pd.read_csv('data.csv')
+for index, row in df.iterrows():
+    print(row.to_dict())
+
+ans)import pandas as pd
+
+data = [
+    {"Name": "Alice", "Age": 25, "City": "Bangalore"},
+    {"Name": "Bob", "Age": 30, "City": "Mumbai"}
+]
+
+df = pd.DataFrame(data)
+df.to_csv('output.csv', index=False)
+
+6.i. Write a Python program using Numpy , to generate a 3×3 matrix 
+with random values between 0 and 1. 
+ii. Write a Python program using Numpy, to create a diagonal matrix 
+with specified values along the diagonal.
+
+ans)import numpy as np
+
+matrix = np.random.rand(3, 3)
+print(matrix)
+ 
+ans)
+import numpy as np
+
+values = [1, 2, 3]
+matrix = np.diag(values)
+print(matrix)
+
+7.i. Write a Python program that stops execution if it encounters a 
+negative number in a list using the break statement. 
+ii. Write a Python program to count the occurrences of each character 
+in a given string using a dictionary. 
+numbers = [10, 5, -3, 7, 8]
+
+for num in numbers:
+    if num < 0:
+        print("Negative number found:", num)
+        break
+    print(num)
+
+ans)text = "hello world"
+count = {}
+
+for char in text:
+    if char in count:
+        count[char] += 1
+    else:
+        count[char] = 1
+
+print(count)
+
+8)
+i. Create a class Laptop with private attributes for price and model, and 
+public methods to access and modify them safely. 
+ii. Create an abstract class Shape with an abstract method 
+calculate_area(), then implement Circle and Square classes. 
+ ans)
+class Laptop:
+    def __init__(self, price, model):
+        self.__price = price
+        self.__model = model
+
+    def get_price(self):
+        return self.__price
+
+    def set_price(self, price):
+        if price > 0:
+            self.__price = price
+
+    def get_model(self):
+        return self.__model
+
+    def set_model(self, model):
+        self.__model = model
+
+# Example
+l = Laptop(50000, "Dell Inspiron")
+print(l.get_price(), l.get_model())
+l.set_price(55000)
+print(l.get_price())
+
+
+ans)
+from abc import ABC, abstractmethod
+import math
+
+class Shape(ABC):
+    @abstractmethod
+    def calculate_area(self):
+        pass
+
+class Circle(Shape):
+    def __init__(self, radius):
+        self.radius = radius
+
+    def calculate_area(self):
+        return math.pi * self.radius ** 2
+
+class Square(Shape):
+    def __init__(self, side):
+        self.side = side
+
+    def calculate_area(self):
+        return self.side * self.side
+
+# Example
+c = Circle(5)
+s = Square(4)
+print("Circle area:", c.calculate_area())
+print("Square area:", s.calculate_area())
+
+
+9)i. Write a Python program that reads an image or binary file in binary 
+mode and prints its first  100 bytes. 
+ii. Write a Python program that opens an image file in binary mode and 
+writes it to a new file.
+
+
+ans)
+with open('image.jpg', 'rb') as file:
+    data = file.read(100)
+    print(data)
+
+ans)with open('image.jpg', 'rb') as file_in:
+    data = file_in.read()
+
+with open('copy_image.jpg', 'wb') as file_out:
+    file_out.write(data)
+10)Write a Python program to extract all even numbers from a NumPy 
+array. 
+ii. Write a Python program to replace all negative numbers in a NumPy 
+array with zero 
+ans )
+import numpy as np
+
+arr = np.array([1, 2, 3, 4, 5, 6, 7, 8, 9, 10])
+even_numbers = arr[arr % 2 == 0]
+print(even_numbers)
+
+ans)import numpy as np
+
+arr = np.array([4, -1, -7, 3, 0, -2])
+arr[arr < 0] = 0
+print(arr)
+
+
+PART B
+
+1)import pandas as pd
+
+df=pd.read_csv("titanic.csv")
+print("1.First 5 rows of the dataset:")
+print(df.head())
+print("\n"+"="*50+"\n")
+
+
+filtered_df=df[df['Age'>30]]
+print("2.Passengers with age > 30:" )
+print(filtered_df.head())
+print("\n"+"="*50+"\n")
+
+df_filled=df.copy()
+df_filled['Age'].fillna(30,inplace=True)
+print("3.Dataset after filling missing Age values with 30:")
+print(df_filled.head())
+
+#4.
+df_cleaned=df.dropna()
+print("4.Dataaet after drooping missing values:")
+print(df_cleaned.head())
+
+
+2)
+
+import pandas as pd
+
+# Load the dataset
+df = pd.read_csv('EmployeeID_dataset.csv')
+
+# Show column names so you can verify
+print("Columns in the dataset:", df.columns.tolist())
+
+# 1. Rank employees based on their salary within their department
+# Assuming columns are 'Department' and 'Salary'
+df["SalaryRank"] = df.groupby("Department")["Salary"].rank(ascending=False)
+print("\n1️⃣ Salary rank within each department:")
+print(df[["EmployeeID", "Department", "Salary", "SalaryRank"]].head())
+
+# 2. Which JoiningYear has the most employees still in the company?
+# Assuming columns are 'JoiningYear' and 'CurrentlyEmployed'
+most_employed_year = df[df["LeftCompany"] == True]["JoiningYear"].value_counts().idxmax()
+print("\n2️⃣ Joining year with most employees still in company:", most_employed_year)
+
+# 3. Employees over 50 and still working
+# Assuming columns 'Age' and 'CurrentlyEmployed'
+over_50 = df[(df["Age"] > 50) & (df["LeftCompany"] == True)]
+print("\n3️⃣ Employees over 50 and still working:")
+print(over_50[["EmployeeID", "Age", "LeftCompany"]].head())
+
+# 4. Compute average projected salary with 5% annual growth since joining
+# Assuming column 'JoiningYear' exists
+df["YearsWorked"] = 2025 - df["JoiningYear"]
+df["ProjectedSalary"] = df["Salary"] * (1.05 ** df["YearsWorked"])
+trend = df.groupby("YearsWorked")["ProjectedSalary"].mean()
+print("\n4️⃣ Average projected salary by years worked:")
+print(trend)
+
+# 5. Create age bins and compute average salary for each bin
+age_bins = pd.cut(df["Age"], bins=[20, 30, 40, 50, 60, 70])
+avg_salary_by_age = df.groupby(age_bins, observed=False)["Salary"].mean()
+print("\n5️⃣ Average salary by age bin:")
+print(avg_salary_by_age)
+
+3)
+import pandas as pd
+
+# Load the dataset
+df = pd.read_csv("chipotle.csv")
+
+# Convert item_price from string to float
+df['item_price'] = df['item_price'].replace('[\$,]', '', regex=True).astype(float)
+
+# 1. Number of unique orders
+unique_orders = df['order_id'].nunique()
+print("1. Number of unique orders:", unique_orders)
+
+# 2. Average revenue per order
+order_totals = df.groupby('order_id')['item_price'].sum()
+average_revenue = order_totals.mean()
+print("2. Average revenue per order: $", round(average_revenue, 2))
+
+# 3. Number of different items sold
+unique_items = df['item_name'].nunique()
+print("3. Number of unique items sold:", unique_items)
+
+# a. Top 5 items by total quantity sold
+top_items = df.groupby('item_name')['quantity'].sum().sort_values(ascending=False).head(5)
+print("3a. Top 5 items by quantity sold:\n", top_items)
+
+# 4. Unique values in `choice_description`
+unique_choice_descriptions = df['choice_description'].nunique()
+print("4. Number of unique choice descriptions:", unique_choice_descriptions)
+
+# 5. Order with the highest total bill amount
+order_total = df.groupby('order_id')['item_price'].sum()
+highest_order_id = order_total.idxmax()
+highest_order_amount = order_total.max()
+print(f"5. Order ID with the highest bill: {highest_order_id} (${round(highest_order_amount, 2)})")
+ 
+4)
+
+import matplotlib.pyplot as plt
+import pandas as pd
+
+df = pd.read_csv("Student_Dataset.csv")
+
+# 1️⃣ Average Project Score by Department
+df.groupby('Department')['Project_Score'].mean().plot(kind='bar', title='Average Project Score by Department')
+plt.xlabel('Department')
+plt.ylabel('Average Project Score')
+plt.show()
+
+# 2️⃣ GPA trend for first 50 students
+df.head(50).plot(x='Student_ID', y='GPA', kind='line', title='GPA Trend for First 50 Students')
+plt.ylabel("GPA")
+plt.show()
+
+# 3️⃣ Proportion of students by Year
+df['Year'].value_counts().plot(kind='pie', autopct='%1.1f%%', title='Proportion of Students by Year')
+plt.ylabel("")
+plt.show()
+
+# 4️⃣ Histogram of Attendance (%)
+df['Attendance (%)'].plot(kind='hist', bins=10, edgecolor='black', title='Histogram of Attendance (%)')
+plt.xlabel("Attendance (%)")
+plt.show()
+
+# 5️⃣ GPA vs Project Score scatter plot
+df.plot(kind='scatter', x='GPA', y='Project_Score', title='GPA vs Project Score')
+plt.show()
+
+
+
+5)
+import numpy as np
+import pandas as pd
+
+df = pd.read_csv("Student_Dataset.csv")
+
+# 1️⃣ Print missing values per column
+print("Printing the missing values per column")
+print(df.isnull().sum())
+
+# 2️⃣ Drop duplicates and reset index
+df = df.drop_duplicates().reset_index(drop=True)
+
+# 3️⃣ Find rows where GPA < 0 or GPA > 10
+outliers = df[(df['GPA'] < 0) | (df['GPA'] > 10)]
+print("\nOutlier GPA rows:\n", outliers)
+
+# Replace outliers with NaN
+df.loc[(df['GPA'] < 0) | (df['GPA'] > 10), 'GPA'] = np.nan
+print(df.loc[(df['GPA'] < 0) | (df['GPA'] > 10), ['Student_ID', 'GPA']])
+
+
+# Fill NaN in GPA with mean of valid GPA values
+df['GPA'] = df['GPA'].fillna(df['GPA'].mean())
+
+6)
+import numpy as np
+import pandas as pd
+df=pd.read_csv("Student_Dataset.csv" )
+
+
+# 1 Convert columns to appropriate data types
+df['Department'] = df['Department'].astype('category')
+df['Internship_Completed'] = df['Internship_Completed'].astype('category')
+df['Year'] = df['Year'].astype('category')
+print("\nColumn data types after conversion:")
+print(df.dtypes)
+
+#2
+def categorize_performance(gpa):
+    if gpa>=8.5:
+      return "Excellent"
+    elif gpa>=7.0:
+       return "Good"
+    elif gpa>=5.0:
+       return "Average"
+    else:
+       return 'Poor'
+df['Performance_Category']=df['GPA'].apply(categorize_performance)
+print("\nSample of Performance_Category:")
+print(df[['Student_ID', 'GPA', 'Performance_Category']].head())
+
+#3 
+print("\n average GPA and project Score for each department")
+print(df.groupby("Department",observed=False)[['GPA','Project_Score']].mean())
+
+#4
+print("/n COunt by Internship Completion")
+print(df['Internship_Completed'].value_counts())
+print("\n Count by Years")
+print(df['Year'].value_counts())
+
+
+7)
+
+import seaborn as sns
+import pandas as pd
+import matplotlib.pyplot as plt
+
+#1
+df=pd.read_csv("Student_Dataset.csv")
+sns.boxplot(x='Department',y='GPA',data=df)
+plt.title('GPA, disturubution by Department')
+plt.show()
+#2
+sns.violinplot(x='Internship_Completed',y='Project_Score',data=df)
+plt.title("Project Score by Intership completed")
+plt.show()
+#2
+
+def categorize_performance(gpa):
+    if gpa >= 8.5:
+        return "Excellent"
+    elif gpa >= 7.0:
+        return "Good"
+    elif gpa >= 5.0:
+        return "Average"
+    else:
+        return "Poor"
+
+# Apply function and create the column
+df['Performance_Category'] = df['GPA'].apply(categorize_performance)
+
+sns.countplot(x='Performance_Category',data=df)
+plt.title("Count of student by perfromance category")
+plt.show()
+
+#4
+corr_matrix=df[['GPA','Attendance (%)','Project_Score']].corr()
+sns.heatmap(corr_matrix,annot=True,cmap='coolwarm')
+plt.title("Correlation  Heatmap")
+plt.show()
+
+#5
+sns.pairplot(df,vars=['GPA','Attendance (%)','Project_Score'],hue='Year')
+plt.show()
+
+
+
+
+8)
+# 6. Items with inconsistent pricing
+inconsistent_prices = df.groupby('item_name')['item_price'].nunique()
+inconsistent_items = inconsistent_prices[inconsistent_prices > 1]
+print("6. Items with inconsistent pricing:\n", inconsistent_items)
+
+# 7. Orders where quantity > 5 for any item
+large_quantity_orders = df[df['quantity'] > 5]
+print("7. Orders with quantity > 5:\n", large_quantity_orders[['order_id', 'item_name', 'quantity']])
+
+# 8. Average price of an item (per unit)
+df['total_price'] = df['item_price'] / df['quantity']
+avg_item_price = df['total_price'].mean()
+print("8. Average price per item (unit): $", round(avg_item_price, 2))
+
+# 9. List all unique item prices and their items
+unique_prices = df.groupby('item_price')['item_name'].unique()
+print("9. Unique item prices and associated items:\n", unique_prices)
+
+# 10. Display all orders that included "Canned Soda"
+canned_soda_orders = df[df['item_name'].str.contains("Canned Soda", case=False, na=False)]
+print("10. Orders including 'Canned Soda':\n", canned_soda_orders)
+
+ 9)
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load dataset
+df = pd.read_csv("EmployeeID_dataset.csv")
+print("Columns in the dataset:", df.columns.tolist())
+
+# 1. Pivot table: total employees by JoiningYear and Department
+pivot = pd.pivot_table(df, index="JoiningYear", columns="Department", values="EmployeeID", aggfunc="count", fill_value=0)
+print("\nEmployee count pivot table:\n", pivot)
+
+# 2 Which department has more remote workers?
+remote_counts = df[df["RemoteWork"] == True]["Department"].value_counts()
+print("\nRemote workers per department:\n", remote_counts)
+
+# 3 Salary standard deviation by department
+salary_std = df.groupby("Department")["Salary"].std()
+print("\nSalary standard deviation by department:\n", salary_std)
+
+# 4 Histogram of Performance Score for male employees
+male_perf = df[df["Gender"] == "Male"]
+plt.hist(male_perf["PerformanceScore"], bins=10, edgecolor="black")
+plt.title("Performance Score (Male Employees)")
+plt.xlabel("Performance Score")
+plt.ylabel("Count")
+plt.grid(True)
+plt.show()
+
+# 5 Work hours vs chance of leaving
+# Create LeftCompany column
+df["LeftCompany"] = df["LeftCompany"].astype(int)  # Already present in your dataset
+corr = df["WorkHoursPerWeek"].corr(df["LeftCompany"])
+print("\nCorrelation between Work Hours and Leaving:", corr)
+# 6. Top 5 highest earning employees per department
+top5 = df.sort_values(by=["Department", "Salary"], ascending=[True, False]).groupby("Department").head(5)
+print("\nTop 5 highest earners per department:\n", top5[["EmployeeID", "Salary"]])
+
+
+10)
+ Determine and display the maximum and minimum values in the age column.
+Create a new DataFrame with passenger IDs and ticket 
+discounts, and perform a left join between this DataFrame and 
+the Titanic dataset. Display the merged DataFrame. 
+iii. Check for duplicate rows in the dataset, remove them, and 
+display the number of duplicates found along with the cleaned 
+DataFrame. 
+iv. Save the cleaned Titanic dataset (after removing duplicates and 
+handling missing values) to an Excel file (titanic_cleaned.xlsx).  
+import pandas as pd
+
+df=pd.read_csv('titanic.csv')
+
+max_age=df['Age'].max()
+min_age=df['Age'].min()
+
+#2.
+discount_df=pd.DataFrame({
+    'PassengerId':[1,2,3,4,5],
+    'Discount':[10,15,5,0,20]
+
+})
+merged_df=pd.merge(df,discount_df,on='PassengerId',how='left')
+print("Merged DataFrame (with Discount):")
+print(merged_df.head())
+print("\n"+"="*50+"\n")
+
+#3.
+dupilcated_rows=df[df.duplicated()]
+print(f"Number of duplicated rows:{dupilcated_rows.shape[0]}")
+df_cleaned=df.drop_duplicates()
+print("Cleaned DataFrame after removing duplicates:")
+print(df_cleaned.head())  
+print("\n"+"="*50+"\n")
+
+
+#4.
+df.to_excel('titanic_cleaned.xlsx',index=False)
+print("\n cleared dataset saved in titanic_cleaned.xlsx")
